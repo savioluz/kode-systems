@@ -1,0 +1,565 @@
+.ks-live,
+.ks-card,
+.ks-tray,
+.ks-find,
+.ks-options button,
+.ks-mini button,
+.ks-line button,
+.ks-palette button {
+  border: 1px solid #ffffff24;
+  border-radius: 12px;
+}
+.ks-line,
+.ks-options,
+.ks-tray,
+.ks-item,
+.ks-status,
+.ks-pipe,
+.ks-blocks,
+.ks-cost,
+.ks-find,
+.ks-live button,
+.ks-card button,
+.ks-palette button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.ks-line,
+.ks-tray,
+.ks-results button {
+  justify-content: space-between;
+}
+.ks-line,
+.ks-mini,
+.ks-options,
+.ks-tray {
+  font-size: 14px;
+}
+.ks-line > span,
+.ks-mini > span,
+.ks-chain span,
+.ks-status {
+  font-size: 13px;
+  color: #bdc4c2;
+}
+.ks-find,
+.ks-options button,
+.ks-line button,
+.ks-mini button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 13px;
+  min-height: 40px;
+  background: #ffffff05;
+  color: #e2e7e4;
+  gap: 7px;
+}
+.ks-find {
+  border-radius: 9px;
+  margin-left: auto;
+}
+.ks-find kbd {
+  font: 11px "JetBrains Mono";
+  color: #a1aaa7;
+}
+.ks-options {
+  flex-wrap: wrap;
+}
+.ks-options [aria-pressed="true"],
+.ks-mini [aria-pressed="true"],
+.ks-line [aria-pressed="true"],
+.ks-live button:hover,
+.ks-card button:hover,
+.ks-find:hover,
+.ks-options button:hover {
+  color: var(--acid);
+  background: #bdff0010;
+  border-color: #bdff0070;
+}
+.ks-lead {
+  font-size: 17px;
+  max-width: 630px;
+  margin: -18px 0 36px;
+}
+.ks-live {
+  padding: clamp(16px, 2.5vw, 40px);
+  background:
+    radial-gradient(ellipse at top right, #bfff0017, transparent 55%),
+    radial-gradient(#ffffff10 0.8px, transparent 0.9px) 0 0/16px 16px,
+    #090b0b;
+  border-radius: 24px;
+  scroll-margin: 95px;
+}
+.ks-live > .ks-line:first-child button,
+.ks-card > .ks-line:last-child button {
+  border: 0;
+  background: none;
+  padding-inline: 0;
+}
+.ks-live > .ks-options {
+  margin: 20px 0;
+}
+.ks-dot {
+  display: inline-block;
+  background: var(--acid);
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  box-shadow: 0 0 12px #baff00;
+  margin-right: 6px;
+}
+.ks-chain {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+  margin: 26px 0 20px;
+}
+.ks-chain > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 14px;
+  background: linear-gradient(135deg, #181c1b, #0a0b0d);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  position: relative;
+  padding: 22px 16px;
+  min-height: 202px;
+  transition: 0.4s;
+}
+.ks-chain > div + div:before {
+  content: "";
+  position: absolute;
+  right: 100%;
+  height: 2px;
+  width: 24px;
+  background: #343738;
+  top: 50%;
+}
+.ks-chain > [data-on="true"] {
+  border-color: #bfff005c;
+  box-shadow: inset 0 0 40px #bfff0009;
+}
+.ks-chain > [data-on="true"]:before {
+  background: var(--acid);
+  box-shadow: 0 0 10px #bfff00;
+  animation: ksSend 0.46s both;
+  transform-origin: left;
+}
+@keyframes ksSend {
+  from {
+    transform: scaleX(0);
+  }
+}
+.ks-chain small {
+  color: #acb1b0;
+  font-size: 10px;
+}
+.ks-chain b {
+  font-weight: 550;
+  display: block;
+}
+.ks-item,
+.ks-status {
+  line-height: 1.45;
+}
+.ks-item svg,
+.ks-status svg,
+.ks-chain [data-on="true"] code,
+.ks-answer,
+.ks-cost svg {
+  color: var(--acid);
+}
+.ks-chain strong {
+  font-size: clamp(22px, 2.1vw, 36px);
+  overflow-wrap: anywhere;
+}
+.ks-live .ks-run {
+  background: var(--acid);
+  color: #131800;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 650;
+  min-height: 42px;
+  padding: 8px 12px;
+  width: 100%;
+  justify-content: center;
+}
+.ks-live .ks-run:hover {
+  background: #daff71;
+  color: black;
+}
+.ks-chain code,
+.ks-mini code {
+  font: 13px "JetBrains Mono";
+  overflow-wrap: anywhere;
+}
+.ks-trace,
+.ks-bars {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  width: 100%;
+  height: 36px;
+}
+.ks-trace i,
+.ks-bars i {
+  flex: 1;
+  background: var(--acid);
+  transition: height 0.35s;
+  border-radius: 3px;
+}
+.ks-heading {
+  margin: 74px 0 22px;
+}
+.ks-heading h3 {
+  font-size: clamp(34px, 4vw, 58px);
+}
+.ks-filters {
+  margin-bottom: 24px;
+}
+.ks-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 16px;
+}
+.ks-card {
+  grid-column: span 4;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: clamp(18px, 1.8vw, 30px);
+  border-radius: 20px;
+  position: relative;
+  background:
+    radial-gradient(
+      290px circle at var(--left, -300px) var(--top, -300px),
+      #bcff0019,
+      transparent
+    ),
+    linear-gradient(135deg, #141717, #0b0c0d);
+  transition:
+    transform 0.3s,
+    border-color 0.3s;
+  animation: ksIn 0.4s ease-out;
+}
+.ks-card:first-child:nth-last-child(9) {
+  grid-column: span 5;
+}
+.ks-card:nth-child(2):nth-last-child(8) {
+  grid-column: span 3;
+}
+.ks-card:first-child:nth-last-child(4),
+.ks-card:first-child:nth-last-child(4) ~ .ks-card {
+  grid-column: span 6;
+}
+.ks-card[data-added="true"],
+.ks-card:focus-within,
+.ks-card:hover {
+  border-color: #bdff0070;
+}
+@media (hover: hover) {
+  .ks-card:hover {
+    transform: translateY(-4px);
+  }
+}
+.ks-card h3 {
+  font-size: clamp(24px, 2vw, 32px);
+  margin: 18px 0 0;
+}
+.ks-card p {
+  font-size: 14px;
+  margin: 10px 0 22px;
+}
+.ks-mini {
+  margin-top: auto;
+  margin-bottom: 12px;
+  min-height: 188px;
+  padding: 18px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  border-radius: 14px;
+  background:
+    radial-gradient(ellipse at center bottom, #b9ff0010, transparent 80%),
+    repeating-linear-gradient(90deg, #ffffff06 0 1px, transparent 1px 24px),
+    repeating-linear-gradient(#ffffff06 0 1px, transparent 1px 24px), #060809;
+  border: 1px solid #ffffff12;
+  text-align: center;
+}
+.ks-mini button {
+  font-size: 13px;
+  padding: 8px 11px;
+  background: #141817;
+}
+.ks-mini .ks-line,
+.ks-bars {
+  width: 88%;
+}
+.ks-mini .ks-options,
+.ks-blocks,
+.ks-pipe {
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.ks-mini .ks-blocks button {
+  font-size: 12px;
+  flex-direction: column;
+  padding: 14px 9px;
+  border-radius: 10px;
+}
+.ks-blocks svg {
+  transition: 0.3s;
+}
+.ks-blocks button[aria-pressed="true"] svg {
+  transform: translateY(-3px);
+}
+.ks-cost {
+  font: 550 30px "Space Grotesk Variable";
+  letter-spacing: -0.04em;
+}
+.ks-bars {
+  height: 70px;
+  align-items: end;
+  gap: 6px;
+}
+.ks-bars i {
+  background: linear-gradient(#bdff00, #536c12);
+  max-width: 28px;
+}
+.ks-screen {
+  width: 70%;
+  height: 78px;
+  border: 2px solid #606960;
+  border-top-width: 10px;
+  border-radius: 8px;
+  display: flex;
+  gap: 4px;
+  transition: 0.42s;
+  padding: 7px;
+  box-shadow: 0 6px 12px #0008;
+}
+.ks-screen.narrow {
+  width: 54px;
+  flex-direction: column;
+}
+.ks-screen i {
+  flex: 1;
+  background: #3f493b;
+  border-radius: 3px;
+}
+.ks-screen i:first-child {
+  background: var(--acid);
+  flex: 1.6;
+}
+.ks-pipe span {
+  color: #adb7af;
+  padding: 8px;
+  font-size: 12px;
+  border: 1px solid #fff3;
+  border-radius: 7px;
+}
+.ks-pipe [data-on="true"] {
+  border-color: var(--acid);
+  color: var(--acid);
+}
+.ks-answer,
+.ks-mini code {
+  animation: ksIn 0.3s ease-out;
+}
+@keyframes ksIn {
+  from {
+    transform: translateY(7px);
+    opacity: 0.2;
+  }
+}
+.ks-tray {
+  position: sticky;
+  bottom: 12px;
+  z-index: 3;
+  background: #101311f5;
+  backdrop-filter: blur(20px);
+  padding: 12px 18px;
+  margin: 18px auto 0;
+  max-width: 700px;
+  border-color: #bfff005e;
+  box-shadow: 0 20px 50px #0008;
+  animation: ksIn 0.3s;
+}
+.ks-tray b {
+  margin-right: 15px;
+}
+.ks-tray div button {
+  font-size: 13px;
+  color: #c8cec6;
+  text-decoration: underline;
+}
+.ks-tray .primary {
+  min-height: 42px;
+  padding-inline: 14px;
+}
+.ks-progress {
+  height: 3px;
+  margin: 14px 0;
+  background: #fff2;
+}
+.ks-progress i {
+  display: block;
+  height: 100%;
+  background: var(--acid);
+  transition: width 0.3s;
+}
+.ks-palette {
+  padding: 0;
+  max-width: min(560px, 94vw);
+}
+.ks-palette > div {
+  padding: 20px;
+}
+.ks-palette input {
+  border: none;
+  background: transparent;
+}
+.ks-palette small {
+  color: #b4b8b6;
+  letter-spacing: 0.04em;
+  font-size: 10px;
+}
+.ks-results {
+  overflow: auto;
+  max-height: 49dvh;
+  margin: 15px 0;
+  border-block: 1px solid var(--line);
+  padding: 8px 0;
+}
+.ks-results button {
+  width: 100%;
+  padding: 11px 12px;
+  text-align: left;
+  border: 0;
+  font-size: 15px;
+}
+.ks-results button[data-current="true"],
+.ks-results button:hover {
+  background: #bfff0015;
+  color: var(--acid);
+}
+@media (max-width: 1260px) {
+  .ks-find kbd {
+    display: none;
+  }
+  .ks-chain {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ks-chain > div:nth-child(3):before {
+    display: none;
+  }
+  .ks-grid .ks-card:nth-child(n) {
+    grid-column: span 6;
+  }
+  .ks-grid .ks-card:last-child:nth-child(odd) {
+    grid-column: span 12;
+  }
+}
+@media (max-width: 1080px) {
+  header .talk {
+    margin-left: 0;
+  }
+}
+@media (max-width: 720px) {
+  .ks-grid {
+    display: flex;
+    flex-direction: column;
+  }
+  .ks-chain {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .ks-chain > div {
+    min-height: 0;
+    padding: 16px;
+    gap: 10px;
+  }
+  .ks-chain > div + div:before {
+    display: block !important;
+    width: 2px;
+    height: 16px;
+    left: 50%;
+    top: -16px;
+  }
+  .ks-options button {
+    font-size: 12px;
+    padding: 8px;
+  }
+  .ks-options {
+    gap: 6px;
+  }
+  .ks-tray {
+    padding: 9px 12px;
+  }
+  .ks-tray .primary {
+    font-size: 12px;
+    gap: 4px;
+    padding: 7px 10px;
+  }
+  .ks-tray b {
+    display: block;
+  }
+  .ks-line > span {
+    font-size: 12px;
+  }
+  .ks-live small {
+    font-size: 10px;
+  }
+  .ks-mini {
+    min-height: 170px;
+  }
+  .ks-find {
+    padding: 6px;
+    min-width: 32px;
+    border: none;
+    background: none;
+  }
+  header .row {
+    gap: 8px;
+  }
+}
+@media (max-width: 385px) {
+  header .talk svg {
+    display: none;
+  }
+  header .talk {
+    padding: 0 6px;
+  }
+  .ks-mini button {
+    padding: 7px;
+  }
+  .ks-live .ks-line {
+    flex-wrap: wrap;
+  }
+}
+@media (min-width: 1081px) and (max-width: 1200px) {
+  header nav {
+    gap: 15px;
+  }
+  header .row {
+    gap: 10px;
+  }
+}
+.ks-mini .ks-options span {
+  font-variant-numeric: tabular-nums;
+}
+.ks-live .ks-chain [data-on="true"] .ks-status svg {
+  animation: ksIn 0.3s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ks-card:hover {
+    transform: none;
+  }
+}
